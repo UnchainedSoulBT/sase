@@ -39,7 +39,7 @@ def build_nodes(
             k=k,
             hits=[{"citation": r.citation, "score": round(r.score, 4)} for r in retrieved],
         )
-        return {"retrieved": retrieved}
+        return {**state, "retrieved": retrieved}
 
     def plan(state: State) -> State:
         result = planner.plan(state["query"], state["retrieved"])
@@ -52,7 +52,7 @@ def build_nodes(
             citations=result.citations,
             rationale=result.rationale,
         )
-        return {"plan": result}
+        return {**state, "plan": result}
 
     def approve(state: State) -> State:
         result = request_approval(state["plan"], provider)
@@ -62,7 +62,7 @@ def build_nodes(
             approver=result.approver,
             reason=result.reason,
         )
-        return {"approval": result}
+        return {**state, "approval": result}
 
     def act(state: State) -> State:
         result = execute(state["plan"].action, approved=state["approval"].approved)
@@ -73,7 +73,7 @@ def build_nodes(
             params=result.params,
             message=result.message,
         )
-        return {"action_result": result}
+        return {**state, "action_result": result}
 
     return {"retrieve": retrieve, "plan": plan, "approve": approve, "act": act}
 
