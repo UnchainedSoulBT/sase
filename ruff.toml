@@ -1,0 +1,15 @@
+# Ruff configuration — linting + formatting for the demo package.
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[lint]
+# A pragmatic, readable rule set: pyflakes (F), pycodestyle (E/W), isort (I),
+# bugbear (B), comprehensions (C4), pyupgrade (UP), and simplify (SIM).
+select = ["E", "W", "F", "I", "B", "C4", "UP", "SIM"]
+ignore = [
+    "E501",  # line length is handled by the formatter, not enforced as an error
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["B011"]

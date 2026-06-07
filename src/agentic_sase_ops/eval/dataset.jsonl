@@ -1,0 +1,8 @@
+{"id": "revoke-crm", "query": "Revoke Alice's access to the CRM application", "expected_action": "revoke_access", "expected_doc": "ztna-access-policies.md"}
+{"id": "grant-analytics", "query": "Grant the marketing group access to the analytics app", "expected_action": "grant_access", "expected_doc": "ztna-access-policies.md"}
+{"id": "block-phishing", "query": "Block the phishing domain evil-login.com at the gateway", "expected_action": "block_destination", "expected_doc": "firewall-and-blocking.md"}
+{"id": "allowlist-partner", "query": "Allow-list partner-portal.example.com which is being blocked by a category filter", "expected_action": "allow_destination", "expected_doc": "firewall-and-blocking.md"}
+{"id": "qos-zoom", "query": "Zoom video calls are slow for everyone, please prioritize the traffic", "expected_action": "set_qos_priority", "expected_doc": "bandwidth-and-qos.md"}
+{"id": "ratelimit-streaming", "query": "Throttle recreational streaming to cap bandwidth during peak hours", "expected_action": "rate_limit", "expected_doc": "bandwidth-and-qos.md"}
+{"id": "dlp-exfil", "query": "A user is exfiltrating sensitive data to dropbox-leak.com, quarantine the session", "expected_action": "dlp_block", "expected_doc": "dlp-and-data-protection.md"}
+{"id": "investigate-changecontrol", "query": "What is our change control and approval process for SASE configuration changes?", "expected_action": "investigate", "expected_doc": "sase-operations-overview.md"}

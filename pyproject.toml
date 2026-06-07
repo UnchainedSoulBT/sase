@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-sase-ops"
+version = "0.1.0"
+description = "A demo agentic operations assistant for SASE/ZTNA workflows: RAG over public docs, a planning step, a human approval gate, and simulated actions — all runnable offline with a deterministic mock LLM."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ben Tal Mizrahi" }]
+keywords = ["sase", "ztna", "agent", "rag", "langgraph", "demo"]
+
+# Intentionally minimal. The demo runs fully offline with the deterministic
+# mock LLM and the pure-Python retrieval/orchestration fallbacks. langgraph is
+# OPTIONAL: install the [graph] extra to exercise the real LangGraph workflow.
+dependencies = []
+
+[project.optional-dependencies]
+graph = ["langgraph>=0.2"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+sase-ops = "agentic_sase_ops.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentic_sase_ops = ["docs/*.md", "eval/*.jsonl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
